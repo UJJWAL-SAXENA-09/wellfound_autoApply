@@ -112,17 +112,23 @@ Jobs the company has location-blocked are detected and skipped. Jobs posted more
 
 ## Run it automatically every day (Task Scheduler)
 
+Resolve the installed Node executable and schedule a preview run first:
+
 ```powershell
 $repo = "C:\path\to\wellfound_autoApply"
-$action  = New-ScheduledTaskAction -Execute "node.exe" -Argument "`"$repo\auto-apply-runner.js`" wellfound --live" -WorkingDirectory $repo
+$node = (Get-Command node.exe).Source
+$action  = New-ScheduledTaskAction -Execute $node -Argument "`"$repo\auto-apply-runner.js`" wellfound" -WorkingDirectory $repo
 $trigger = New-ScheduledTaskTrigger -Daily -At 12:30
 Register-ScheduledTask -TaskName "WellfoundAutoApply" -Action $action -Trigger $trigger -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable)
 ```
+
+Set `$repo` to the actual checkout path. Using the resolved executable and an explicit working directory gives the task the same Node installation and project files as a manual run. After reviewing the preview, recreate `$action` with `wellfound --live` in the `-Argument` string, then apply it with `Set-ScheduledTask -TaskName "WellfoundAutoApply" -Action $action`.
 
 Useful commands:
 
 ```powershell
 Start-ScheduledTask WellfoundAutoApply       # run now
+Get-ScheduledTaskInfo WellfoundAutoApply     # inspect the last run and its result
 Disable-ScheduledTask WellfoundAutoApply     # pause
 Enable-ScheduledTask WellfoundAutoApply      # resume
 Unregister-ScheduledTask WellfoundAutoApply  # remove
