@@ -60,14 +60,19 @@ node auto-apply-runner.js wellfound login
 A Chrome window opens — log in to wellfound.com, then close the window.
 The session is saved to `.wellfound-chrome-profile/` and reused by every later run.
 
-**4. Dry run (watch it, nothing is submitted):**
+**4. Preview a run without submitting:**
 
 ```powershell
-node auto-apply-runner.js wellfound
+node auto-apply-runner.js wellfound 2>&1 | Tee-Object -FilePath auto-apply-wellfound.log
 ```
 
-Chrome opens on the jobs feed, and you'll see forms being filled. The log
-(`auto-apply-wellfound.log`) shows lines like:
+On macOS or Linux, capture the same output with:
+
+```bash
+node auto-apply-runner.js wellfound 2>&1 | tee auto-apply-wellfound.log
+```
+
+Outside login mode, Chrome runs off-screen. The runner writes progress to the terminal; `Tee-Object` or `tee` also saves it to `auto-apply-wellfound.log`. Preview runs do not append applications to the CSV or increment the saved daily count. Output includes lines like:
 
 ```
 ✍ cover letter filled
@@ -84,6 +89,8 @@ node auto-apply-runner.js wellfound --live
 Same flow, but Send is actually clicked. Each application is appended to
 `applications.csv` (Date, Site, Role, Company, Salary, Skills, Job Link, JD) and
 counted in `apply-state-wellfound.json` toward the daily cap.
+
+Use the same logging pipeline with `--live` if you want to save live-run output. Running the bare command does not create a log file automatically.
 
 ## Customizing which jobs it applies to
 
@@ -141,7 +148,7 @@ Unregister-ScheduledTask WellfoundAutoApply  # remove
 | `.env.example` | Template — copy to `.env` and fill in |
 | `applications.csv` | Every submitted application (git-ignored) |
 | `apply-state-wellfound.json` | Today's application count for the 50/day cap (git-ignored) |
-| `auto-apply-wellfound.log` | Run history (git-ignored) |
+| `auto-apply-wellfound.log` | Console output captured with `Tee-Object` or `tee` (git-ignored) |
 | `.wellfound-chrome-profile/` | Saved Chrome session (git-ignored) |
 
 ## Disclaimer
