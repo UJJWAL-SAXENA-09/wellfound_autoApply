@@ -60,6 +60,8 @@ node auto-apply-runner.js wellfound login
 A Chrome window opens — log in to wellfound.com, then close the window.
 The session is saved to `.wellfound-chrome-profile/` and reused by every later run.
 
+Complete sign-in in that browser window and keep account passwords out of `.env`. The configuration exposes the account email; the runner reuses the saved browser session. Run `npm test` to check the local configuration regression tests without opening a browser.
+
 **4. Preview a run without submitting:**
 
 ```powershell

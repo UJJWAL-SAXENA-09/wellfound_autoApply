@@ -57,7 +57,7 @@ const CV = {
   startDate: `I can start within ${g('NOTICE_PERIOD')}.`,
 };
 
-const CREDS = { email: g('GOOGLE_EMAIL') || g('EMAIL'), password: g('GOOGLE_PASSWORD') };
+const CREDS = { email: g('GOOGLE_EMAIL') || g('EMAIL') };
 const geminiKey = g('GEMINI_KEY');
 const naukriProfileUrl = g('NAUKRI_PROFILE_URL', 'https://www.naukri.com/mnjuser/profile');
 
