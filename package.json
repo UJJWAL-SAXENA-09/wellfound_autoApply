@@ -1,15 +1,16 @@
 {
   "name": "auto-apply",
   "version": "1.0.0",
-  "main": "naukri-profile-refresh.js",
+  "main": "auto-apply-runner.js",
   "scripts": {
-    "refresh": "node naukri-profile-refresh.js",
-    "login": "node naukri-profile-refresh.js login"
+    "login": "node auto-apply-runner.js wellfound login",
+    "apply": "node auto-apply-runner.js wellfound",
+    "apply:live": "node auto-apply-runner.js wellfound --live"
   },
-  "keywords": ["naukri", "playwright", "automation"],
+  "keywords": ["wellfound", "playwright", "automation"],
   "author": "",
   "license": "ISC",
-  "description": "Keeps your Naukri profile recently-updated by toggling the resume headline on a schedule",
+  "description": "Local Wellfound application runner with preview mode and saved browser sessions",
   "dependencies": {
     "playwright-core": "^1.61.1",
     "playwright-extra": "^4.3.6",

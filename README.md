@@ -92,6 +92,16 @@ counted in `apply-state-wellfound.json` toward the daily cap.
 
 Use the same logging pipeline with `--live` if you want to save live-run output. Running the bare command does not create a log file automatically.
 
+## npm commands
+
+| Command | Purpose |
+|---|---|
+| `npm run login` | Open the Wellfound login window and save the session. |
+| `npm run apply` | Preview matching applications without submitting. |
+| `npm run apply:live` | Submit applications using the configured profile. |
+
+The direct `node auto-apply-runner.js wellfound ...` commands remain available. This repository contains the Wellfound runner; it does not include the separate Naukri profile-refresh script.
+
 ## Customizing which jobs it applies to
 
 Edit the `CONFIG` block at the top of `wellfound-auto-apply.js`:
