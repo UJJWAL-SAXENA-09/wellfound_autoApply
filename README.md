@@ -65,16 +65,16 @@ Complete sign-in in that browser window and keep account passwords out of `.env`
 **4. Preview a run without submitting:**
 
 ```powershell
-node auto-apply-runner.js wellfound 2>&1 | Tee-Object -FilePath auto-apply-wellfound.log
+node auto-apply-runner.js wellfound 2>&1 | Tee-Object -FilePath auto-apply-wellfound.log -Append
 ```
 
 On macOS or Linux, capture the same output with:
 
 ```bash
-node auto-apply-runner.js wellfound 2>&1 | tee auto-apply-wellfound.log
+node auto-apply-runner.js wellfound 2>&1 | tee -a auto-apply-wellfound.log
 ```
 
-Outside login mode, Chrome runs off-screen. The runner writes progress to the terminal; `Tee-Object` or `tee` also saves it to `auto-apply-wellfound.log`. Preview runs do not append applications to the CSV or increment the saved daily count. Output includes lines like:
+Outside login mode, Chrome runs off-screen. The runner writes progress to the terminal; `Tee-Object` or `tee` also saves it to `auto-apply-wellfound.log`. Preview runs do not append applications to the CSV or increment the saved daily count. The examples append output so earlier run logs remain available. Use a different log filename when you want to keep runs in separate files. Output includes lines like:
 
 ```
 ✍ cover letter filled
