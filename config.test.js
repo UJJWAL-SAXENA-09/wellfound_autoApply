@@ -40,3 +40,17 @@ test('the profile email is used when no separate account email is set', () => {
   const config = loadConfig('NAME=Example\nEMAIL=profile@example.com\n');
   assert.equal(config.CREDS.email, 'profile@example.com');
 });
+
+test('missing compensation and notice data leave derived answers blank', () => {
+  const { CV } = loadConfig('NAME=Example\nEMAIL=profile@example.com\n');
+  assert.equal(CV.currentSalary, '');
+  assert.equal(CV.expectedSalary, '');
+  assert.equal(CV.startDate, '');
+});
+
+test('explicit compensation and notice values retain their formatting', () => {
+  const { CV } = loadConfig('NAME=Example\nEMAIL=profile@example.com\nCURRENT_CTC=0\nEXPECTED_CTC=12.5\nNOTICE_PERIOD=30 days\n');
+  assert.equal(CV.currentSalary, '0 LPA');
+  assert.equal(CV.expectedSalary, '12.5 LPA');
+  assert.equal(CV.startDate, 'I can start within 30 days.');
+});

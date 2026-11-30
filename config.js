@@ -41,8 +41,8 @@ const CV = {
   noticePeriod: g('NOTICE_PERIOD'),
   currentCTC: g('CURRENT_CTC'),                 // bare number for chatbots, e.g. "10"
   expectedCTC: g('EXPECTED_CTC'),               // e.g. "18-25"
-  currentSalary: g('CURRENT_CTC') + ' LPA',     // formatted for free-text fields
-  expectedSalary: g('EXPECTED_CTC') + ' LPA',
+  currentSalary: g('CURRENT_CTC') ? g('CURRENT_CTC') + ' LPA' : '',
+  expectedSalary: g('EXPECTED_CTC') ? g('EXPECTED_CTC') + ' LPA' : '',
   dob: g('DOB'),
   gender: g('GENDER'),
   workAuth: g('WORK_AUTH', 'Authorized to work in my country of residence.'),
@@ -54,7 +54,7 @@ const CV = {
   // derived sentences
   remoteOk: 'Yes, I am fully set up for remote work and also open to hybrid/onsite.',
   relocate: `Yes, I am open to relocation. I am currently based in ${g('LOCATION')}.`,
-  startDate: `I can start within ${g('NOTICE_PERIOD')}.`,
+  startDate: g('NOTICE_PERIOD') ? `I can start within ${g('NOTICE_PERIOD')}.` : '',
 };
 
 const CREDS = { email: g('GOOGLE_EMAIL') || g('EMAIL') };
