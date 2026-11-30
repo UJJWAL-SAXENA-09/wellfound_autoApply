@@ -54,3 +54,14 @@ test('explicit compensation and notice values retain their formatting', () => {
   assert.equal(CV.expectedSalary, '12.5 LPA');
   assert.equal(CV.startDate, 'I can start within 30 days.');
 });
+
+test('work authorization is not assumed when no answer is supplied', () => {
+  const { CV } = loadConfig('NAME=Example\nEMAIL=profile@example.com\n');
+  assert.equal(CV.workAuth, '');
+});
+
+test('an explicit work-authorization answer is preserved', () => {
+  const answer = 'I need sponsorship for this role.';
+  const { CV } = loadConfig(`NAME=Example\nEMAIL=profile@example.com\nWORK_AUTH=${answer}\n`);
+  assert.equal(CV.workAuth, answer);
+});

@@ -48,6 +48,8 @@ expectations, links, etc. Every application answer and cover letter is built fro
 these values; **nothing personal is hard-coded in the scripts**. Keep `.env` local
 with these exclusions and review `git status --short` before committing. Ignore rules do not remove files that are already tracked.
 
+Set `WORK_AUTH` to the work-authorization text you want in the known-answer bank. An unset value stays blank in the configuration; the template does not assume that you are authorized to work.
+
 Optional: set `GEMINI_KEY` to a free Google Gemini API key — any application
 question the built-in answer bank can't match gets answered by Gemini using your CV.
 

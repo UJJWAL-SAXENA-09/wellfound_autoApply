@@ -45,7 +45,7 @@ const CV = {
   expectedSalary: g('EXPECTED_CTC') ? g('EXPECTED_CTC') + ' LPA' : '',
   dob: g('DOB'),
   gender: g('GENDER'),
-  workAuth: g('WORK_AUTH', 'Authorized to work in my country of residence.'),
+  workAuth: g('WORK_AUTH'),
   // links
   github: g('GITHUB_URL'),
   linkedin: g('LINKEDIN_URL'),
