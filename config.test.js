@@ -65,3 +65,17 @@ test('an explicit work-authorization answer is preserved', () => {
   const { CV } = loadConfig(`NAME=Example\nEMAIL=profile@example.com\nWORK_AUTH=${answer}\n`);
   assert.equal(CV.workAuth, answer);
 });
+
+test('the combined link answer is blank when no URLs are configured', () => {
+  assert.equal(loadConfig('NAME=Example\n').CV.links, '');
+});
+
+test('the combined link answer omits unconfigured profiles', () => {
+  const { CV } = loadConfig('LINKEDIN_URL=https://www.linkedin.com/in/example\n');
+  assert.equal(CV.links, 'LinkedIn: https://www.linkedin.com/in/example');
+});
+
+test('the combined link answer preserves supplied URLs and ordering', () => {
+  const { CV } = loadConfig('GITHUB_URL=https://github.com/example\nLINKEDIN_URL=https://www.linkedin.com/in/example\nPORTFOLIO_URL=https://example.com\n');
+  assert.equal(CV.links, 'GitHub: https://github.com/example | LinkedIn: https://www.linkedin.com/in/example | Portfolio: https://example.com');
+});

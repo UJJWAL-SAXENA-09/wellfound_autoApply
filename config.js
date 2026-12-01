@@ -50,7 +50,11 @@ const CV = {
   github: g('GITHUB_URL'),
   linkedin: g('LINKEDIN_URL'),
   portfolio: g('PORTFOLIO_URL'),
-  links: `GitHub: ${g('GITHUB_URL')} | LinkedIn: ${g('LINKEDIN_URL')} | Portfolio: ${g('PORTFOLIO_URL')}`,
+  links: [
+    ['GitHub', g('GITHUB_URL')],
+    ['LinkedIn', g('LINKEDIN_URL')],
+    ['Portfolio', g('PORTFOLIO_URL')],
+  ].filter(([, url]) => url).map(([label, url]) => `${label}: ${url}`).join(' | '),
   // derived sentences
   remoteOk: 'Yes, I am fully set up for remote work and also open to hybrid/onsite.',
   relocate: `Yes, I am open to relocation. I am currently based in ${g('LOCATION')}.`,
