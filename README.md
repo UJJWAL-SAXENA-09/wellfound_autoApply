@@ -48,7 +48,16 @@ expectations, links, etc. Every application answer and cover letter is built fro
 these values; **nothing personal is hard-coded in the scripts**. Keep `.env` local
 with these exclusions and review `git status --short` before committing. Ignore rules do not remove files that are already tracked.
 
-Set `WORK_AUTH` to the work-authorization text you want in the known-answer bank. An unset value stays blank in the configuration; the template does not assume that you are authorized to work.
+Use these fields to control the corresponding known answers:
+
+| Field | Value to supply |
+|---|---|
+| `WORK_AUTH` | Your work-authorization or sponsorship answer, in your own words. |
+| `CURRENT_CTC` / `EXPECTED_CTC` | Compensation in LPA, such as `12.5`; the salary answer adds the `LPA` suffix. An explicit `0` is preserved. |
+| `NOTICE_PERIOD` | A duration such as `30 days`; the start-date answer becomes “I can start within 30 days.” |
+| `GITHUB_URL` / `LINKEDIN_URL` / `PORTFOLIO_URL` | Profile URLs to include in the combined link answer; unconfigured links are omitted. |
+
+If the compensation, notice-period, or work-authorization fields are unset in both `.env` and the shell environment, their corresponding known answers stay blank. These rules apply to the configured answer bank; review the filled form and any Gemini-generated answers during preview.
 
 Optional: set `GEMINI_KEY` to a free Google Gemini API key — any application
 question the built-in answer bank can't match gets answered by Gemini using your CV.
