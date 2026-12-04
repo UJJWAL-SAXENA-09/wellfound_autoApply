@@ -12,6 +12,17 @@
  * Each run picks a random target of 10–25 applications (2 sites ≈ 20–50/day),
  * runs off-screen, and stops after the target or 100 minutes.
  */
+// Help must work on a fresh checkout, before profile or browser modules load.
+if (process.argv.slice(2).some((arg) => arg === '--help' || arg === '-h')) {
+  console.log(`Usage: node auto-apply-runner.js wellfound [login|--live]
+
+With no mode, the runner previews applications without submitting.
+  login       Open a visible browser for manual sign-in.
+  --live      Submit applications using the configured profile.
+  -h, --help  Show this help without loading profile or browser dependencies.`);
+  process.exit(0);
+}
+
 const path = require('path');
 const fs = require('fs');
 const { CV, geminiKey } = require('./config'); // personal data from .env, injected into the console scripts

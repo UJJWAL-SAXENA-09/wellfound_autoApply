@@ -109,6 +109,7 @@ Use the same logging pipeline with `--live` if you want to save live-run output.
 
 | Command | Purpose |
 |---|---|
+| `npm run apply -- --help` | Show runner usage without reading your profile or opening Chrome. |
 | `npm run login` | Open the Wellfound login window and save the session. |
 | `npm run apply` | Preview matching applications without submitting. |
 | `npm run apply:live` | Submit applications using the configured profile. |
